@@ -1,7 +1,7 @@
 ---
-title: "About Me"
+title: "My Journey"
 slug: about
-description: "About Yash Kumar Verma"
+description: "How Yash Kumar Verma got here"
 date: 2021-05-27T00:00:00+05:30
 theme: lilac
 hide_toc: true

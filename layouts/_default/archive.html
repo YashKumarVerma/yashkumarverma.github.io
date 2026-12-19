@@ -1,0 +1,30 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ range $posts.GroupByDate "2006" }}
+<div class="archive-year">
+  <h2>{{ .Key }}</h2>
+  {{ range .Pages }}
+  <div class="archive-entry">
+    <time datetime="{{ .Date | time.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 02" }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+{{ with site.Taxonomies.tags }}
+<h2 id="tags">Tags</h2>
+<div class="tag-cloud" aria-label="All tags sorted by post count">
+  {{ range .ByCount }}
+    {{ $count := len .Pages }}
+    {{ $weight := cond (ge $count 5) "xl" (cond (ge $count 3) "lg" (cond (ge $count 2) "md" "sm")) }}
+    <a href="{{ .Page.RelPermalink }}" class="tag-cloud-item tag-{{ $weight }}">
+      <span class="tag-name">#{{ .Page.Title }}</span>
+      <span class="tag-count">{{ $count }}</span>
+    </a>
+  {{ end }}
+</div>
+{{ end }}
+{{ end }}

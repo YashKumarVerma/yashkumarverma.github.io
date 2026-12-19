@@ -1,0 +1,102 @@
+{{/* Compute theme once for this page — used in both <head> and <body> */}}
+{{- $theme := .Params.theme -}}
+{{- if not $theme }}{{ with .CurrentSection }}{{ $theme = .Params.theme }}{{ end }}{{ end -}}
+{{- if not $theme -}}
+  {{- if eq .Kind "term" -}}
+    {{- $taxonomyPage := .GetPage (printf "/%s" .Data.Plural) -}}
+    {{- with $taxonomyPage }}{{ $theme = .Params.theme }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $theme }}{{ $theme = site.Params.theme }}{{ end -}}
+<!DOCTYPE html>
+<html lang="{{ or site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{- if $theme }}
+    <script nonce="mermaid">if(localStorage.getItem('site-theme')==='dark')document.documentElement.setAttribute('data-force-dark','');</script>
+    {{- /* Inline only the active theme's CSS variables. The full 51-theme
+           palette would be ~10 KB of dead bytes for any page that uses
+           a single theme; loading them on demand keeps main.css lean. */ -}}
+    {{- with index site.Data.themes $theme -}}
+      {{- $css := "" -}}
+      {{- range $k, $v := . -}}
+        {{- $css = printf "%s%s:%s;" $css $k $v -}}
+      {{- end }}
+    <style>body{ {{ $css | safeCSS }} }</style>
+    {{- end }}
+    {{- end }}
+    {{ partial "head.html" . }}
+    {{- /* Interactive diagrams: load only on pages that use walviz or viz.
+         walviz.css is the shared figure look; viz pages add css/js from
+         assets/{css,js}/viz/<post-slug>.{css,js}. */ -}}
+    {{- $walviz := .HasShortcode "walviz" }}
+    {{- $viz := .HasShortcode "viz" }}
+    {{- $vizSlug := "" }}
+    {{- if $viz }}{{ with .File }}{{ $vizSlug = path.Base .Dir }}{{ end }}{{ end }}
+    {{- $vizCSS := slice }}
+    {{- if or $walviz $viz }}{{ with resources.Get "css/walviz.css" }}{{ $vizCSS = $vizCSS | append . }}{{ end }}{{ end }}
+    {{- if $vizSlug }}{{ with resources.Get (printf "css/viz/%s.css" $vizSlug) }}{{ $vizCSS = $vizCSS | append . }}{{ end }}{{ end }}
+    {{- range $vizCSS }}
+      {{- if eq hugo.Environment "development" }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+      {{- else }}
+        {{- with . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- $vizJS := slice }}
+    {{- if $walviz }}{{ with resources.Get "js/walviz.js" }}{{ $vizJS = $vizJS | append . }}{{ end }}{{ end }}
+    {{- if $vizSlug }}{{ with resources.Get (printf "js/viz/%s.js" $vizSlug) }}{{ $vizJS = $vizJS | append . }}{{ end }}{{ end }}
+    {{- range $vizJS }}
+      {{- $opts := dict "minify" (ne hugo.Environment "development") "target" "es2020" }}
+      {{- with . | js.Build $opts | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+      {{- end }}
+    {{- end }}
+  </head>
+  <body{{ with $theme }} class="theme-{{ . }}" data-theme="{{ . }}"{{ end }}>
+    <header class="container">
+      {{ partial "header.html" . }}
+    </header>
+    <div class="container"><hr class="header-divider"></div>
+    <main class="container">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ if .Store.Get "hasMermaid" }}
+    <script nonce="mermaid" type="module" defer>
+    import { render } from 'https://cdn.jsdelivr.net/npm/pele@1.6.0/dist/pele.js';
+
+    document.querySelectorAll('pre.mermaid').forEach((diagram, index) => {
+      try {
+        const { svg } = render(diagram.textContent, {
+          fontFamily: 'JetBrains Mono',
+          fontFamilyMono: 'JetBrains Mono',
+          fontSize: 16,
+          idPrefix: `pele-${index}`,
+        });
+        diagram.innerHTML = svg;
+      } catch (error) {
+        console.error('Unable to render Mermaid diagram with Pele:', error);
+      }
+    });
+    </script>
+    {{ end }}
+    {{ if .Params.math }}
+    {{- /* KaTeX CSS uses media="print" so it doesn't block FCP. The
+           katex-init.js script flips media to "all" right before
+           rendering math, applying the styles in time for the math
+           paint. The <noscript> fallback ensures math still styles
+           without JavaScript. */ -}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" media="print" data-katex-css>
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous"></noscript>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+    <script defer src="/js/katex-init.js"></script>
+    {{ end }}
+    <footer class="container">
+      {{ partial "footer.html" . }}
+    </footer>
+  </body>
+</html>

@@ -18,7 +18,7 @@
     {{- /* Inline only the active theme's CSS variables. The full 51-theme
            palette would be ~10 KB of dead bytes for any page that uses
            a single theme; loading them on demand keeps main.css lean. */ -}}
-    {{- with index site.Data.themes $theme -}}
+    {{- with index hugo.Data.themes $theme -}}
       {{- $css := "" -}}
       {{- range $k, $v := . -}}
         {{- $css = printf "%s%s:%s;" $css $k $v -}}

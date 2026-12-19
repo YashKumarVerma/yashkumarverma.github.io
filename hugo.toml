@@ -1,0 +1,186 @@
+baseURL = "https://yashkumarverma.com/"
+languageCode = "en-us"
+title = "Yash Kumar Verma"
+description = "Backend engineering, fintech and open source."
+theme = "coloroid"
+copyright = '© 2026 Yash Kumar Verma'
+enableRobotsTXT = true
+enableEmoji = true
+
+[params]
+title = "yashkumarverma.com"
+url = "https://yashkumarverma.com/"
+description = "Backend engineering, fintech and open source."
+titleSeparator = "|"
+repo = "https://github.com/YashKumarVerma/yashkumarverma.github.io"
+
+schemaType = "Person"
+schemaName = "Yash Kumar Verma"
+schemaLogo = "favicon.ico"
+schemaTwitter = "https://x.com/yash_kr_verma"
+schemaLinkedIn = "https://www.linkedin.com/in/yash-kumar-verma/"
+schemaGitHub = "https://github.com/YashKumarVerma"
+schemaSection = "posts"
+siteLinksSearchBox = false
+
+ogLocale = "en_US"
+twitterSite = "yash_kr_verma"
+twitterCreator = "yash_kr_verma"
+
+[params.author]
+name = 'Yash Kumar Verma'
+
+[outputs]
+home = ['html', 'rss']
+page = ['html']
+# Per-term RSS (e.g., /tags/postgres/index.xml) is useful — readers can
+# follow specific topics. The taxonomy parent RSS (/tags/index.xml,
+# /series/index.xml) was empty (channel-only, no items) and added noise
+# to the build output. Disable it.
+taxonomy = ['html']
+
+[markup]
+[markup.highlight]
+anchorLineNos = false
+codeFences = true
+guessSyntax = false
+hl_inline = false
+lineAnchors = ''
+lineNoStart = 1
+lineNos = false
+lineNumbersInTable = true
+noClasses = false
+noHl = false
+style = "syntax"
+tabWidth = 4
+[markup.goldmark]
+duplicateResourceFiles = false
+[markup.goldmark.extensions]
+definitionList = true
+footnote = true
+linkify = true
+linkifyProtocol = 'https'
+strikethrough = true
+table = true
+taskList = true
+[markup.goldmark.extensions.cjk]
+eastAsianLineBreaks = false
+eastAsianLineBreaksStyle = 'simple'
+enable = false
+escapedSpace = false
+[markup.goldmark.extensions.extras]
+[markup.goldmark.extensions.extras.delete]
+enable = true
+[markup.goldmark.extensions.extras.insert]
+enable = true
+[markup.goldmark.extensions.extras.mark]
+enable = true
+[markup.goldmark.extensions.extras.subscript]
+enable = true
+[markup.goldmark.extensions.extras.superscript]
+enable = true
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)']]
+[markup.goldmark.extensions.typographer]
+apostrophe = '&rsquo;'
+disable = false
+ellipsis = '&hellip;'
+emDash = '&mdash;'
+enDash = '&ndash;'
+leftAngleQuote = '&laquo;'
+leftDoubleQuote = '&ldquo;'
+leftSingleQuote = '&lsquo;'
+rightAngleQuote = '&raquo;'
+rightDoubleQuote = '&rdquo;'
+rightSingleQuote = '&rsquo;'
+[markup.goldmark.parser]
+autoHeadingID = true
+autoHeadingIDType = 'github'
+wrapStandAloneImageWithinParagraph = true
+[markup.goldmark.parser.attribute]
+block = false
+title = true
+[markup.goldmark.renderHooks]
+[markup.goldmark.renderHooks.image]
+useEmbedded = "never"
+[markup.goldmark.renderHooks.link]
+useEmbedded = "never"
+[markup.goldmark.renderer]
+hardWraps = false
+unsafe = false
+xhtml = false
+
+[privacy]
+[privacy.disqus]
+disable = false
+[privacy.googleAnalytics]
+disable = false
+respectDoNotTrack = true
+[privacy.instagram]
+disable = false
+simple = true
+[privacy.x]
+disable = false
+enableDNT = true
+simple = true
+[privacy.vimeo]
+disable = false
+enableDNT = true
+simple = true
+[privacy.youtube]
+disable = false
+privacyEnhanced = true
+
+[related]
+  includeNewer = true
+  threshold = 80
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[[menus.main]]
+  name = "posts"
+  url = "/posts/"
+  weight = 10
+[[menus.main]]
+  name = "archive"
+  url = "/archive/"
+  weight = 20
+[[menus.main]]
+  name = "projects"
+  url = "/projects/"
+  weight = 30
+[[menus.main]]
+  name = "about"
+  url = "/about/"
+  weight = 40
+[[menus.main]]
+  name = "resume"
+  url = "https://bit.ly/yashkumarverma"
+  weight = 50
+
+[markup.tableOfContents]
+endLevel = 1
+ordered = true
+startLevel = 0
+
+[languages]
+[languages.en.params]
+reading_speed = 180
+
+
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
+[security]
+[security.funcs]
+getenv = ['^HUGO_', '^CI$', '^GITHUB_SHA$']
+

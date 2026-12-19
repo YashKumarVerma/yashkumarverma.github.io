@@ -1,0 +1,18 @@
+{{ if and (.IsPage) (eq .Section "posts") }}
+<div class="post-navigation">
+    {{ with .PrevInSection }}
+    <a class="prev-post" href="{{ .RelPermalink }}">&lt;PREV {{ .Title }}</a>
+    {{ end }} {{ with .NextInSection }}
+    <a class="next-post" href="{{ .RelPermalink }}">{{ .Title }} NEXT&gt; </a>
+    {{ end }}
+</div>
+<hr />
+{{ with site.Params.repo }}Spotted a mistake? <a href="{{ . }}">Open a PR</a>.{{ end }}
+{{ end }}
+<p>
+    {{ with getenv "GITHUB_SHA" }}{{ with site.Params.repo }}<a href="{{ . }}/commit/{{ getenv "GITHUB_SHA" }}">{{ slicestr (getenv "GITHUB_SHA") 0 7 }}</a> |{{ end }}{{ end }}
+    {{ site.Copyright | safeHTML }}
+</p>
+<a class="rss-feed" href="/posts/index.xml" target="_blank" rel="noopener noreferrer">
+    <img loading="lazy" src="/rss.svg" alt="RSS feed icon" width="32" height="32" />
+</a>

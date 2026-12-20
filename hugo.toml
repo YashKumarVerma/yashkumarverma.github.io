@@ -163,7 +163,7 @@ privacyEnhanced = true
   weight = 40
 [[menus.main]]
   name = "resume"
-  url = "https://bit.ly/yashkumarverma"
+  url = "/resume.pdf"
   weight = 50
 
 [markup.tableOfContents]

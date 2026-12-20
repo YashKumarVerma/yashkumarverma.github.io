@@ -1,9 +1,10 @@
 ---
-title: "My Journey"
-slug: about
-description: "How Yash Kumar Verma got here"
+title: "College Life"
+slug: college-life
+description: "College life of Yash Kumar Verma"
 date: 2021-05-27T00:00:00+05:30
 theme: lilac
+aliases: ["/about/"]
 hide_toc: true
 ---
 

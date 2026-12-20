@@ -158,8 +158,8 @@ privacyEnhanced = true
   url = "/hobby-projects/"
   weight = 30
 [[menus.main]]
-  name = "my journey"
-  url = "/about/"
+  name = "college life"
+  url = "/college-life/"
   weight = 40
 [[menus.main]]
   name = "resume"

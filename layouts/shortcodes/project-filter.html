@@ -1,0 +1,5 @@
+<label class="project-filter"><input type="checkbox" id="show-college" checked> show college projects</label>
+<style>
+body:has(#show-college:not(:checked)) .college { display: none; }
+.college h2::after { content: "college"; margin-left: .6em; padding: 0 .4em; font-size: .5em; vertical-align: middle; border: 1px dashed currentColor; opacity: .7; }
+</style>

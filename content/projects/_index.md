@@ -7,10 +7,11 @@ theme: mint
 
 This page contains the list of almost all the projects built by me. All projects have a dedicated page about them, which contains other relevant details about the project.
 
-In order to easily filter projects based on tech stack, please checkout the [Filter](https://github.com/yashkumarverma/) page (under construction). If while opening the link of some project, you get a 404, it means that the codebase is private (mainly due to academic submissions). These are made public as soon as the semester in college ends.
+If while opening the link of some project, you get a 404, it means that the codebase is private (mainly due to academic submissions). These are made public as soon as the semester in college ends.
 
+{{< project-filter >}}
 
-
+{{< college >}}
 ## Hentry
 Hentry, is a hackathon sentry that allows organizers to provide a fair competing platform in the online events. Since plagiarism and re-use are the major problems in such submissions which ruins the spirit of hackathons, It utilizes intelligent algorithms to calculate project entropy and snapshots of participants' projects in real-time and visualizes the same for the organizers as a live graph in a pleasant user interface.
 
@@ -19,7 +20,9 @@ A detailed documentation with video introduction on [hentry-server](https://gith
 - [**Hentry Client**](https://github.com/YashKumarVerma/hentry-client) :  CLI written in Golang utilizing go-routines for performance :zap: which calculates project entropy and snapshots and emits them to hentry-feeder
 - [**Hentry Feeder**](https://github.com/YashKumarVerma/hentry-feeder) : micro service written in GoLang utilizing go-routines for performance, exposes a simple HTTP server to accept requests from henry-client instances running on participants' devices and write data to Redis TimeSeries Database.
 - [**Hentry Dashboard**](https://github.com/YashKumarVerma/hentry-dashboard) : a responsive and dynamic single page application build using React and TailWind CSS, designed in a monochrome and minimal UI to focus on important data. Also provisions realtime graphs which render live feed of project status.
+{{< /college >}}
 
+{{< college >}}
 ## UniAuth
 UniAuth is a super ambitious project written as an open source alternative of proprietary SSO services like Google/Facebook/Microsoft SignIn, built around the central idea of privacy, security and consent. It allows the users to maintain a profile with the details they wish, get them verified, completely isolated from their social accounts. 
 
@@ -42,7 +45,9 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 - https://github.com/UniAuth/UniAuth
 - https://github.com/UniAuth/gin-middleware
 - https://github.com/UniAuth/uniauth-passport-strategy
+{{< /college >}}
 
+{{< college >}}
 ## Full Stack Applications
 - **Executely** : full stack application build during the MLH Fellowship Orientation Hackathon, and bagged the first prize in the same. It allows users (mostly students) to upload picture of their hand-written code and execute without installing any application.
   - [0.4.1-Execute.ly-server](https://github.com/YashKumarVerma/0.4.1-Execute.ly-server) : server that powers the project, handles data interaction with google cloud and cloud vision APIs, language detection, code execution and OCR processing of the data shared by the frontend.
@@ -78,10 +83,9 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 
 
 - [ACM Recruitment](https://github.com/YashKumarVerma/recruitment-backend): backend service to power the recruitment platform for ACM-VIT. Also facilitates viewing submission of each user and user management.
+{{< /college >}}
 
-
-
-
+{{< college >}}
 ## NPM Packages
 - [http-exception-transformer](https://www.npmjs.com/package/http-exception-transformer) : express.js middleware to handle all sorts of errors in the application and generate a suitable response codes alongwith messages for the client. Also allows users to run custom functions when error encountered.  Read More 🔗
 - [@uniauth/express-middleware](https://www.npmjs.com/package/@uniauth/express-middleware) : library to integrate [UniAuth](https://github.com/uniauth) based OAuth servers with applications written in express.js.
@@ -89,7 +93,9 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 - [@hackcode/env-example-generator](https://www.npmjs.com/package/@hackcode/env-example-generator) : CLI to generate a .env.example file to list down all environment variables being used by the project. Feature to ignore the variable if variable is commented out as well.
 - [@vitspot/vit-registration-number](https://www.npmjs.com/package/@vitspot/vit-registration-number) : A library intended to be used by communities in VIT University, to validate and extract meaningful information from student registration numbers.
 - [javascript-templates](https://www.npmjs.com/package/javascript-templates): a CLI to quickly setup boilerplate for NodeJS Project.
+{{< /college >}}
 
+{{< college >}}
 ## CLI, Binaries and Libraries
 - [ARQ Simulators](https://github.com/YashKumarVerma/arq-simulators) : Network Simulators written in C++ which demonstrate how the control protocols work in data transmission. Also include features to add noise to the channel and randomly eliminate packets from the medium, just like it happens in real-world.
 
@@ -126,8 +132,9 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 
 
 - [Sahayak-BlogGen](https://github.com/YashKumarVerma/Sahayak-BlogGen) : is a learning project built in pre-university years which powered my personal blog at the time. Written in python and supports dynamic routing for blog posts via javascript.
+{{< /college >}}
 
-
+{{< college >}}
 ## Bots and Automation
 - [FormatCodeBot](https://github.com/YashKumarVerma/FormatCodeBot) : is a telegram bot which can style javascript code sent by users. Built as a requirement for reviewing code being shared over messaging applications.
 
@@ -136,19 +143,25 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 
 
 - [yashkumarverma-assistant](https://github.com/YashKumarVerma/yashkumarverma-assistant) : personal github assistant implemented as a github bot that greets new contributors, and drops messages when issues and pull requests change their status. i.e. opened, closed, merged etc.
-  
+{{< /college >}}
+
+{{< college >}}
 ## WebApps and PWAs
 - [All Covid Info](https://github.com/YashKumarVerma/all-covid-info-frontend) : a gatsby single page application, which has the ability to install as a PWA and run even without active internet connection to list resources for COVID care.
 
 
 - [Snake-Game](https://github.com/YashKumarVerma/Snake-Game) : A browser game written in high school which resembles the popular snake game. Written in pure HTML, CSS and vanilla JavaScript.
+{{< /college >}}
 
+{{< college >}}
 ## AI and Machine Learning
 - [Wumpus World Simulation](https://github.com/YashKumarVerma/wumpus-world-simulation) : a command line simulator of the famous wumpus world problem which demonstrates how a partially informed agent behaves as obstructions and challenges are presented in random intervals. Written in python, uses unicode emojis to visualize the world.
 
 
 - [news-vocabulary-dataset](https://github.com/YashKumarVerma/news-vocabulary-dataset) : data harvested from top news sites in India. It's a dataset of words and article URLS available in a sql format for quick imports.
+{{< /college >}}
 
+{{< college >}}
 ## Tooling, DevEX, Research
 - [project-os-healing-os](https://github.com/YashKumarVerma/project-os-healing-os) : is a prototype process runner which has the ability to relaunch itself when process crashes. It also keeps in sync with other nodes running in the cluster to ensure that all the machines running on the cluster are always in sync with each other. A component needs to be setup on client machines, called [self-healing-remote](https://github.com/YashKumarVerma/self-healing-remote) which essentially makes any unix device a part of the cluster. It used public github repositories as a central config storage.
 
@@ -178,6 +191,9 @@ Visit the github organization : [UniAuth](https://github.com/uniauth)
 
 
 - [simple-rbs](https://github.com/YashKumarVerma/simple-rbs) : is a prototype that demonstrates how a simple RBAC authorization  can be setup in NodeJS. The roles are defined using the concept of inheritance, as it commonly observed in organizations. Higher order roles automatically get the rights of lower order roles. It also demonstrates how a caching layer can be added to any function by adding just a single line.
+{{< /college >}}
 
+{{< college >}}
 ## Mobile Apps
-- [Weather Application](https://github.com/YashKumarVerma/hackathon-apptitude) : a mobile application developed during a hackathon named "Apptitude". The restrictions were well defined and the main challenge was the time frame of the delivery.  
+- [Weather Application](https://github.com/YashKumarVerma/hackathon-apptitude) : a mobile application developed during a hackathon named "Apptitude". The restrictions were well defined and the main challenge was the time frame of the delivery.
+{{< /college >}}

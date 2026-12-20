@@ -158,12 +158,12 @@ privacyEnhanced = true
   url = "/projects/"
   weight = 30
 [[menus.main]]
-  name = "about"
+  name = "my journey"
   url = "/about/"
   weight = 40
 [[menus.main]]
   name = "resume"
-  url = "https://bit.ly/yashkumarverma"
+  url = "/resume.pdf"
   weight = 50
 
 [markup.tableOfContents]

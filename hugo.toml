@@ -150,6 +150,10 @@ privacyEnhanced = true
   url = "/posts/"
   weight = 10
 [[menus.main]]
+  name = "reading list"
+  url = "/blog-digests/"
+  weight = 20
+[[menus.main]]
   name = "hobby projects"
   url = "/hobby-projects/"
   weight = 30

@@ -1,8 +1,9 @@
 ---
-title: "Projects"
-description: "Projects built by Yash Kumar Verma"
+title: "Hobby Projects"
+description: "Hobby projects built by Yash Kumar Verma"
 date: 2021-05-27T00:00:00+05:30
 theme: mint
+aliases: ["/projects/"]
 ---
 
 This page contains the list of almost all the projects built by me. All projects have a dedicated page about them, which contains other relevant details about the project.

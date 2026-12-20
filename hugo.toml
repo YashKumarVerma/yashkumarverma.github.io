@@ -154,8 +154,8 @@ privacyEnhanced = true
   url = "/archive/"
   weight = 20
 [[menus.main]]
-  name = "projects"
-  url = "/projects/"
+  name = "hobby projects"
+  url = "/hobby-projects/"
   weight = 30
 [[menus.main]]
   name = "my journey"

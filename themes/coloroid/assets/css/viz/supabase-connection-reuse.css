@@ -1,0 +1,48 @@
+/* Figures for posts/supabase-connection-reuse. Controls and colours come from walviz.css. */
+.cr-time { margin: 0.7rem 0 0.8rem; }
+.cr-time .lab { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 0.3rem; }
+.cr-time .lab b { font-variant-numeric: tabular-nums; }
+.cr-track { position: relative; height: 20px; background: var(--tint2); }
+.cr-track i { position: absolute; top: 0; bottom: 0; transition: width 0.45s ease; }
+.cr-dial { background: var(--mute); }
+.cr-warm { background: var(--red); }
+.cr-ask { background: var(--green); }
+.wv-key i.cr-dial, .wv-key i.cr-warm, .wv-key i.cr-ask, .wv-key i.cr-today { border: 0; }
+.wv-key i.cr-today { background: var(--mute); }
+.viz--call svg { max-width: 600px; margin: 0 auto; }
+
+.viz--rush h5 { margin: 0 0 0.4rem; font-family: var(--font-mono); font-size: 14px; font-weight: 800; }
+.viz--rush .sub { font-size: 11.5px; color: var(--mute); margin: 0.7rem 0 0.3rem; }
+.viz--rush .wv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.7rem; }
+.viz--rush .wv-note { margin-top: 0.9rem; }
+.viz--rush .wv-range { flex: 1 1 260px; }
+.cr-cell { fill: var(--board); stroke: var(--line); stroke-width: 1; }
+.cr-cell.wait { fill: var(--tint2); stroke: var(--mute); }
+.cr-cell.work { fill: var(--purple); stroke: var(--purple); }
+.cr-cell.done { fill: var(--green); stroke: var(--green); }
+.cr-cell.fail { fill: var(--red-l); stroke: var(--red); }
+.cr-cell.open { fill: var(--brown); stroke: var(--brown); }
+.cr-x { stroke: var(--red); stroke-width: 1.6; fill: none; }
+.wv-key i.cr-k-wait { background: var(--tint2); border-color: var(--mute); }
+.wv-key i.cr-k-work { background: var(--purple); border-color: var(--purple); }
+.wv-key i.cr-k-open { background: var(--brown); border-color: var(--brown); }
+
+.viz--leftover .wv-cards { margin-bottom: 0.8rem; }
+.viz--leftover .wv-card { min-height: 6.2rem; }
+
+.cr-bars { display: grid; gap: 0.75rem; }
+.cr-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0.2rem 0.9rem; align-items: center; }
+.cr-row .name { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.cr-row .name small { display: block; font-size: 11.5px; font-weight: 400; color: var(--mute); }
+.cr-pair { display: grid; gap: 2px; border-left: 1px solid var(--mute); }
+.cr-bar { display: flex; align-items: center; gap: 0.5rem; height: 16px; }
+.cr-bar i { display: block; height: 14px; min-width: 2px; border-radius: 0 4px 4px 0; transition: width 0.45s ease; }
+.cr-bar.before i { background: var(--mute); }
+.cr-bar.after i { background: var(--green); }
+.cr-bar span { font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cr-bar.after span { font-weight: 800; }
+.viz--bench .wv-key { margin: 0 0 0.9rem; }
+@media (max-width: 640px) {
+  .cr-row { grid-template-columns: minmax(0, 1fr); }
+  .cr-row .name small { display: inline; margin-left: 0.5em; }
+}
